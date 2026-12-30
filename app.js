@@ -65,13 +65,15 @@ function calculate() {
   probability = Math.min(Math.max(probability, 0), 0.97);
 
   const percent = Math.round(probability * 100);
-  document.querySelector("#probability").innerHTML = `${percent}<span>%</span>`;
+  const unit = document.createElement("span");
+  unit.textContent = "%";
+  document.querySelector("#probability").replaceChildren(String(percent), unit);
   document.querySelector("#gauge").style.setProperty("--score", percent);
   document.querySelector("#monthly-payment").textContent = money.format(monthly);
   document.querySelector("#income-share").textContent = `${incomeShare.toFixed(1)}%`;
 
   const badge = document.querySelector("#risk-badge");
-  badge.innerHTML = `<i></i> ${risk}`;
+  badge.replaceChildren(document.createElement("i"), " " + risk);
   badge.className = loanToIncome < 2 ? "risk-low" : loanToIncome < 6 ? "risk-medium" : "risk-high";
 }
 
